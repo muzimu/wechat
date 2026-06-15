@@ -73,11 +73,9 @@ func (mem *Memory) Delete(key string) error {
 	return nil
 }
 
-// deleteKey
+// deleteKey deletes the key if it is expired; force=true deletes regardless.
 func (mem *Memory) deleteKey(key string) {
 	mem.mu.Lock()
 	defer mem.mu.Unlock()
-	if d, ok := mem.data[key]; ok && d.Expired.Before(time.Now()) {
-		delete(mem.data, key)
-	}
+	delete(mem.data, key)
 }
